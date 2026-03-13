@@ -1,0 +1,16 @@
+srinath@srinath-desktop:~/VARUN/MPU6500_SPI-main$ make
+g++ -O2 -Wall `pkg-config --cflags opencv4` -c main.cpp -o main.o
+main.cpp: In function ‘int main()’:
+main.cpp:151:9: warning: ignoring return value of ‘ssize_t read(int, void*, size_t)’, declared with attribute warn_unused_result [-Wunused-result]
+     read(gpio_fd, &c, 1);
+     ~~~~^~~~~~~~~~~~~~~~
+main.cpp:160:17: warning: ignoring return value of ‘ssize_t read(int, void*, size_t)’, declared with attribute warn_unused_result [-Wunused-result]
+             read(gpio_fd, &c, 1);
+             ~~~~^~~~~~~~~~~~~~~~
+gcc -O2 -Wall -c mpu6500.c -o mpu6500.o
+g++ -o mpu_3d_viz main.o mpu6500.o `pkg-config --libs opencv4` -lm
+srinath@srinath-desktop:~/VARUN/MPU6500_SPI-main$ ls
+main.cpp  main.o  Makefile  mpu_3d_viz  mpu6500.c  mpu6500.h  mpu6500.o
+srinath@srinath-desktop:~/VARUN/MPU6500_SPI-main$ ./mpu_3d_viz
+Failed to configure GPIO 149 for interrupt!
+srinath@srinath-desktop:~/VARUN/MPU6500_SPI-main$ 
